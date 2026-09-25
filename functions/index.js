@@ -62,12 +62,12 @@ export async function onRequestGet() {
   const meta = {
     title: "RBXScriptz – A safer place for Roblox scripts",
     description: "Discover community-created scripts from verified creators in a cleaner, more trusted environment.",
-    image: "https://rbxscriptz.pages.dev/logo.png",
+    image: "https://rbxscriptz.pages.dev/icon.png",
     url: "https://rbxscriptz.pages.dev/",
     type: "website",
   };
 
-  return new Response(shell("RBXScriptz", body, meta), {
+  return new Response(shell("Home", body, meta), {
     status: 200,
     headers: { "content-type": "text/html; charset=utf-8" },
   });

@@ -45,7 +45,7 @@ export async function onRequestGet() {
   const meta = {
     title: "Scripts – RBXScriptz",
     description: "Browse all community-created Roblox scripts from verified creators.",
-    image: "https://rbxscriptz.pages.dev/logo.png",
+    image: "https://rbxscriptz.pages.dev/icon.png",
     url: "https://rbxscriptz.pages.dev/scripts",
     type: "website",
   };

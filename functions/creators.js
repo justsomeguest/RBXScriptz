@@ -31,7 +31,7 @@ export async function onRequestGet() {
   const meta = {
     title: "Creators – RBXScriptz",
     description: "Meet verified script creators on RBXScriptz.",
-    image: "https://rbxscriptz.pages.dev/logo.png",
+    image: "https://rbxscriptz.pages.dev/icon.png",
     url: "https://rbxscriptz.pages.dev/creators",
     type: "website",
   };

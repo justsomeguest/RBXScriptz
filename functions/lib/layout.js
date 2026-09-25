@@ -3,7 +3,7 @@ import { escapeHtml } from "./markdown.js";
 function shell(title, bodyHtml, meta = {}) {
   const ogTitle = meta.title || `${title} – RBXScriptz`;
   const ogDescription = meta.description || "Discover community-created scripts from verified creators in a cleaner, more trusted environment.";
-  const ogImage = meta.image || "https://rbxscriptz.pages.dev/logo.png";
+  const ogImage = meta.image || "https://rbxscriptz.pages.dev/icon.png";
   const ogUrl = meta.url || "https://rbxscriptz.pages.dev/";
   const ogType = meta.type || "website";
 
@@ -488,7 +488,7 @@ function shell(title, bodyHtml, meta = {}) {
 <body>
 <nav>
   <div class="nav-inner">
-    <a class="nav-brand" href="/"><span class="brand-accent">RBX</span>Scriptz</a>
+    <a class="nav-brand" href="/"><img src="/logo.png" alt="RBXScriptz" style="height:22px;"></a>
     <div class="nav-links">
       <a href="/scripts">Scripts</a>
       <a href="/creators">Creators</a>

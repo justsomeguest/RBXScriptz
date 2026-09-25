@@ -74,7 +74,7 @@ function renderProfilePage(creator) {
   const meta = {
     title: creator.username,
     description: creator.bio ? creator.bio.replace(/[#*`_]/g, "").slice(0, 160) : `Check out ${creator.username}'s scripts on RBXScriptz.`,
-    image: creator.pfp || "https://rbxscriptz.pages.dev/logo.png",
+    image: creator.pfp || "https://rbxscriptz.pages.dev/icon.png",
     url: `https://rbxscriptz.pages.dev/u/${creator.slug}`,
     type: "profile",
   };
