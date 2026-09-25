@@ -62,7 +62,7 @@ export async function onRequestGet() {
   const meta = {
     title: "RBXScriptz – A safer place for Roblox scripts",
     description: "Discover community-created scripts from verified creators in a cleaner, more trusted environment.",
-    image: "https://rbxscriptz.pages.dev/icon.png",
+    image: "https://rbxscriptz.pages.dev/logo.png",
     url: "https://rbxscriptz.pages.dev/",
     type: "website",
   };
