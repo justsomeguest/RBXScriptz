@@ -1,0 +1,12 @@
+{
+  "name": "rbxscriptz",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler pages dev public --compatibility-flag=nodejs_compat"
+  },
+  "devDependencies": {
+    "wrangler": "^3.78.0"
+  }
+}
