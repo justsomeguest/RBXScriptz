@@ -8,8 +8,8 @@ export const scripts = {
     description: "Lucid is a modern interface that replaces your executor's UI while keeping its original functionality. It provides a cleaner design, smoother animations, and a more consistent experience.\n\n**Features:**\n- Search scripts directly from **RScripts.net** or **ScriptBlox.com**, switchable from the Search tab.\n- Save your favorite scripts for quick access in the **Scripts** tab.\n- Multi-tab code editor with renameable tabs.\n- Built-in music player from **Lucid/Music/** folder.\n- Customize Lucid's appearance with your own colors.\n- Automatically save your settings and preferences.",
     upstreamUrl: "https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Universal/Lucid/Init.luau",
     imageUrl: "https://rscripts.net/assets/scripts/6aad291e474b3cc2325c6caa_1789733153549_uiCcQah5Mk_0.webp",
-    loader: 'getgenv().__Lucid_Version = "Modern"\nloadstring(game:HttpGet(%URL%))()',
-  },
+    loader: 'getgenv().__Lucid_Version = "Modern" -- "Modern" for V2, "Legacy" for V1, or "Classic" for the retroslop version\\nloadstring(game:HttpGet(%URL%))()',
+ },
 
   "polariarm": {
     slug: "polariarm",
@@ -28,6 +28,7 @@ export const scripts = {
     compatibility: "Universal",
     creator: "justsomeguest",
     description: "Shiftlock is a universal script that adds Shiftlock functionality across Roblox experiences.",
+    imageUrl: "https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Universal/Shiftlock/Lock.png",
     upstreamUrl: "https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Universal/Shiftlock/Init.luau",
   },
 
