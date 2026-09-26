@@ -50,6 +50,7 @@ export const scripts = {
     compatibility: "Universal",
     creator: "justsomeguest",
     description: "Folder: **SoundDock/Songs** (auto-created)\n\n**Features:**\n- Local .mp3 playback\n- Play/Pause, Next, Previous, and Loop controls\n- Adjustable volume and playback speed\n- Draggable UI\n- Settings save between sessions\n\nTo use it, put your .mp3 files in **Workspace/SoundDock/Songs** and run the script.",
+    imageUrl: "https://rscripts.net/assets/scripts/6a21ad5d1060b1a216fc579f_1780591966378_r8BpK77qCF_0.webp",
     upstreamUrl: "https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Universal/SoundDock.luau",
   },
 
