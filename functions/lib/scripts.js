@@ -39,6 +39,7 @@ export const scripts = {
     compatibility: "Universal",
     creator: "justsomeguest",
     description: "DeltaKD is the Delta Mobile Keyboard, providing an on-screen keyboard designed for use with Delta on mobile devices.",
+    imageUrl: "https://i.ytimg.com/vi/_v13MdZQwG4/maxresdefault.jpg",
     upstreamUrl: "https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Universal/DeltaKD.luau",
   },
 
