@@ -85,6 +85,7 @@ To use it, put your .mp3 files in **Workspace/SoundDock/Songs** and run the scri
 It is made for games that have **RCD (RejectCharacterDeletions) disabled**. If a game does not have RCD disabled, it will ***not work***.
 
 ***Most Roblox games have RCD enabled.*** One game where RCD is disabled is **Just A Baseplate** by **The Local Maze**, and the script works there. This is only being mentioned as an ***example for compatibility***, not as an ad.`,
+    imageUrl: `https://robloxscripts.com/images/scripts/6a34f6a5ac7e623950c41e42/1781855910672-49945407.webp`,
     upstreamUrl: `https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Games/GelatekHubRM/Init.luau`,
   },
 
