@@ -86,7 +86,7 @@ It is made for games that have **RCD (RejectCharacterDeletions) disabled**. If a
     compatibility: `Universal`,
     creator: `justsomeguest`,
     description: `CmdPlus is a universal command script providing additional commands and functionality.`,
-    upstreamUrl: `https://raw.githubusercontent.com/JustSomeGuest/CmdPlus/Main/Source/Main.lua`,
+    upstreamUrl: `https://raw.githubusercontent.com/JustSomeGuest/CmdPlus/Main/Source/Init.luau`,
   },
 
   "coreui": {
