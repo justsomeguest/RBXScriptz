@@ -6,7 +6,7 @@ export const scripts = {
     compatibility: `Universal`,
     creator: `justsomeguest`,
     description: `Lucid is a modern interface that replaces your executor's UI while keeping its original functionality. It provides a cleaner design, smoother animations, and a more consistent experience..`,
-    upstreamUrl: `https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Universal/Lucid/Init.luau`,
+    upstreamUrl: `https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Universal/Lucid/Init.lua`,
     imageUrl: `https://rscripts.net/assets/scripts/6aad291e474b3cc2325c6caa_1789733153549_uiCcQah5Mk_0.webp`,
     loader: `getgenv().__Lucid_Version = "Modern" -- "Modern" for V2, "Legacy" for V1, or "Classic" for the retroslop version
 loadstring(game:HttpGet(%URL%))()`,
@@ -20,7 +20,7 @@ loadstring(game:HttpGet(%URL%))()`,
     creator: `justsomeguest`,
     description: `Shiftlock is a universal script that adds Shiftlock functionality across Roblox experiences.`,
     imageUrl: `https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Universal/Shiftlock/Lock.png`,
-    upstreamUrl: `https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Universal/Shiftlock/Init.luau`,
+    upstreamUrl: `https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Universal/Shiftlock/Init.lua`,
   },
 
   "deltakd": {
@@ -31,7 +31,7 @@ loadstring(game:HttpGet(%URL%))()`,
     creator: `justsomeguest`,
     description: `DeltaKD is the Delta Mobile Keyboard, providing an on-screen keyboard designed for use with Delta on mobile devices.`,
     imageUrl: `https://i.ytimg.com/vi/_v13MdZQwG4/maxresdefault.jpg`,
-    upstreamUrl: `https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Universal/DeltaKD.luau`,
+    upstreamUrl: `https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Universal/DeltaKD.lua`,
   },
 
   "sounddock": {
@@ -51,7 +51,7 @@ loadstring(game:HttpGet(%URL%))()`,
 
 To use it, put your .mp3 files in **Workspace/SoundDock/Songs** and run the script.`,
     imageUrl: `https://rscripts.net/assets/scripts/6a21ad5d1060b1a216fc579f_1780591966378_r8BpK77qCF_0.webp`,
-    upstreamUrl: `https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Universal/SoundDock.luau`,
+    upstreamUrl: `https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Universal/SoundDock.lua`,
   },
 
   "gelatekhubrm": {
@@ -66,7 +66,7 @@ It is made for games that have **RCD (RejectCharacterDeletions) disabled**. If a
 
 ***Most Roblox games have RCD enabled.*** One game where RCD is disabled is **Just A Baseplate** by **The Local Maze**, and the script works there. This is only being mentioned as an ***example for compatibility***, not as an ad.`,
     imageUrl: `https://robloxscripts.com/images/scripts/6a34f6a5ac7e623950c41e42/1781855910672-49945407.webp`,
-    upstreamUrl: `https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Games/GelatekHubRM/Init.luau`,
+    upstreamUrl: `https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Games/GelatekHubRM/Init.lua`,
   },
 
   "sanityexe": {
@@ -76,7 +76,7 @@ It is made for games that have **RCD (RejectCharacterDeletions) disabled**. If a
     compatibility: `Game-specific`,
     creator: `justsomeguest`,
     description: `Sanity.exe is a game-specific hub script.`,
-    upstreamUrl: `https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Games/SanityExe/Init.luau`,
+    upstreamUrl: `https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Games/SanityExe/Init.lua`,
   },
 
   "cmdplus": {
@@ -86,7 +86,7 @@ It is made for games that have **RCD (RejectCharacterDeletions) disabled**. If a
     compatibility: `Universal`,
     creator: `justsomeguest`,
     description: `CmdPlus is a universal command script providing additional commands and functionality.`,
-    upstreamUrl: `https://raw.githubusercontent.com/JustSomeGuest/CmdPlus/Main/Source/Main.luau`,
+    upstreamUrl: `https://raw.githubusercontent.com/JustSomeGuest/CmdPlus/Main/Source/Main.lua`,
   },
 
   "coreui": {
@@ -107,7 +107,7 @@ It is made for games that have **RCD (RejectCharacterDeletions) disabled**. If a
 In Development
 
 Just me. No team, no other devs, no giant credits list. I can do it myself. Yes I'm making fun of dev teams. Because just do it by yourself.`,
-    upstreamUrl: `https://raw.githubusercontent.com/JustSomeGuest/CoreUI/Main/Source/Main.luau`,
+    upstreamUrl: `https://raw.githubusercontent.com/JustSomeGuest/CoreUI/Main/Source/Main.lua`,
     loader: `getgenv().__CoreUI = {
     Backpack = true,
     Chat = true,
