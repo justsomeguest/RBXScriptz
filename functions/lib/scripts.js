@@ -107,14 +107,14 @@ It is made for games that have **RCD (RejectCharacterDeletions) disabled**. If a
 In Development
 
 Just me. No team, no other devs, no giant credits list. I can do it myself. Yes I'm making fun of dev teams. Because just do it by yourself.`,
-    upstreamUrl: `https://raw.githubusercontent.com/JustSomeGuest/CoreUI/Main/Source/Main.lua`,
+    upstreamUrl: `https://raw.githubusercontent.com/JustSomeGuest/CoreUI/Main/Source/Init.lua`,
     loader: `getgenv().__CoreUI = {
     Backpack = true,
     Chat = true,
     Leaderboard = true,
     TouchGui = true
 }
-loadstring(game:HttpGet("https://rbxscriptz.pages.dev/scripts/coreui"))()`,
+loadstring(game:HttpGet(%URL%))()`,
   },
 
   "ryus-uhhh-reanimate": {
@@ -144,6 +144,6 @@ loadstring(game:HttpGet("https://rbxscriptz.pages.dev/scripts/coreui"))()`,
     compatibility: `Universal`,
     creator: `mxsynry`,
     description: `A reborn version of Infinite Yield.`,
-    upstreamUrl: `https://raw.githubusercontent.com/mxsynry/infiniteyield-reborn/refs/heads/master/source`,
+    upstreamUrl: `https://raw.githubusercontent.com/mxsynry/infiniteyield-reborn/master/source`,
   },
 };
