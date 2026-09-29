@@ -141,7 +141,7 @@ loadstring(game:HttpGet("https://rbxscriptz.pages.dev/scripts/coreui"))()`,
     type: `Free`,
     compatibility: `Universal`,
     creator: `mxsynry`,
-    description: `Bloxy Paradox Revamped is a community effort to clean-up, rewrite, and improve upon the original Bloxy Paradox script released from scriptblox.com. This project aims to improve, optimize, and add more features to the original script while maintaining simplicity.`,
+    description: `Bloxy Paradox Revamped is a community effort to clean-up, rewrite, and improve upon the original Bloxy Paradox script released from scriptblox. This project aims to improve, optimize, and add more features to the original script while maintaining simplicity.`,
     upstreamUrl: `https://raw.githubusercontent.com/mxsynry/BloxyParadox-Revamp/main/init.luau`,
   },
 
