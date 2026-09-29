@@ -20,18 +20,6 @@ export const scripts = {
 loadstring(game:HttpGet(%URL%))()`,
   },
 
-  "polariarm": {
-    slug: `polariarm`,
-    title: `Polaria Remastered`,
-    type: `Free`,
-    compatibility: `Universal`,
-    creator: `justsomeguest`,
-    description: `**A backdoor scanner script.**
-
-*Inspired by the original Polaria.*`,
-    upstreamUrl: `https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Universal/PolariaRM/Init.luau`,
-  },
-
   "shiftlock": {
     slug: `shiftlock`,
     title: `Shiftlock`,
