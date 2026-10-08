@@ -72,11 +72,11 @@ It is made for games that have **RCD (RejectCharacterDeletions) disabled**. If a
   "sanityexe": {
     slug: "sanityexe",
     title: "Sanity.exe",
-    type: "Free",
+    type: "Key System",
     compatibility: "Game-specific",
     creator: "justsomeguest",
     description: `Sanity.exe is a game-specific hub script.`,
-    upstreamUrl: "https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Games/SanityExe/Init.lua",
+    upstreamUrl: "https://vampauth.com/api/projects/6d1d1e05-c568-4e94-8f13-b775171da3a2/scripts/sanity-exe-init",
   },
 
   "cmdplus": {
