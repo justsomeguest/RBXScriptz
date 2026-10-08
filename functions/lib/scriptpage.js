@@ -18,7 +18,11 @@ function renderScriptPage(scriptData, requestUrl) {
       </a>`
     : `<span style="color:var(--text2);font-size:13px;">${escapeHtml(scriptData.creator)}</span>`;
 
-  const typeClass = scriptData.type.toLowerCase() === "free" ? "free" : "paid";
+  const typeClass = scriptData.type.toLowerCase() === "free"
+  ? "free"
+  : scriptData.type.toLowerCase() === "key system"
+    ? "key"
+    : "paid";
   const descHtml = renderMarkdown(scriptData.description);
   const imageHtml = scriptData.imageUrl
     ? `<div style="margin-bottom:24px;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border);max-height:300px;background:var(--bg2);"><img src="${escapeHtml(scriptData.imageUrl)}" alt="" style="width:100%;max-height:300px;object-fit:cover;display:block;"></div>`
