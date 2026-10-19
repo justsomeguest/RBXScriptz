@@ -379,6 +379,7 @@ function shell(title, bodyHtml, meta = {}) {
 
   .script-card {
     position: relative;
+    min-width: 0;
     background: linear-gradient(180deg, var(--bg2), #101014);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
@@ -632,6 +633,7 @@ function shell(title, bodyHtml, meta = {}) {
 
   .author-card {
     position: relative;
+    min-width: 0;
     background: linear-gradient(180deg, var(--bg2), #101014);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
