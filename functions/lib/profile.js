@@ -1,6 +1,7 @@
 import { shell } from "./layout.js";
 import { renderMarkdown, escapeHtml } from "./markdown.js";
 import { scripts } from "./scripts.js";
+import { scriptCard, avatarInner, VERIFIED_ICON } from "./cards.js";
 
 function renderProfilePage(creator) {
   const creatorScripts = Object.values(scripts).filter((s) => s.creator === creator.slug);
@@ -25,58 +26,44 @@ function renderProfilePage(creator) {
     </span>`);
   }
 
-  const avatarInner = `<img src="${escapeHtml(creator.pfp)}" alt="" onerror="this.style.display='none';this.parentElement.textContent='${escapeHtml(creator.username[0].toUpperCase())}'">`;
-
   const scriptCards = creatorScripts.length
-    ? creatorScripts.map((s) => {
-        const typeClass = s.type.toLowerCase() === "free" ? "free" : "paid";
-        const imageHtml = s.imageUrl
-          ? `<div class="script-card-img"><img src="${escapeHtml(s.imageUrl)}" alt=""></div>`
-          : "";
-        return `<a class="script-card" href="/scripts/${escapeHtml(s.slug)}">
-          ${imageHtml}
-          <div class="script-card-title">${escapeHtml(s.title)}</div>
-          <div class="script-card-meta">
-            <span class="tag ${typeClass}">${escapeHtml(s.type)}</span>
-            <span class="script-card-compat">${escapeHtml(s.compatibility)}</span>
-          </div>
-        </a>`;
-      }).join("")
-    : `<div style="color:var(--text3);font-size:13px;padding:16px 0;">No scripts yet.</div>`;
+    ? creatorScripts.map(scriptCard).join("")
+    : "";
 
   const body = `
 <div class="page-sm">
-  <div style="margin-bottom:20px;">
-    <a href="/creators" style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--text3);border-radius:4px;transition:color 0.1s;" onmouseover="this.style.color='var(--text2)'" onmouseout="this.style.color='var(--text3)'">
-      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
-      Creators
-    </a>
-  </div>
+  <a class="back-link" href="/creators">
+    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+    Creators
+  </a>
 
-  <div style="display:flex;align-items:center;gap:18px;margin-bottom:24px;flex-wrap:wrap;">
-    <span class="avatar-lg">${avatarInner}</span>
-    <div>
-      <h1 style="margin-bottom:6px;">${escapeHtml(creator.username)}</h1>
-      ${creator.bio ? `<div class="creator-bio" style="color:var(--text2);font-size:13px;max-width:480px;">${renderMarkdown(creator.bio)}</div>` : ""}
+  <div class="profile-card">
+    <div class="profile-head">
+      <span class="avatar-lg">${avatarInner(creator.username, creator.pfp)}</span>
+      <div>
+        <div class="profile-name">${escapeHtml(creator.username)} ${VERIFIED_ICON}</div>
+        ${creator.bio ? `<div class="profile-bio prose">${renderMarkdown(creator.bio)}</div>` : ""}
+      </div>
     </div>
+    ${socialsHtml.length ? `<div class="info-row" style="margin-top:20px;">${socialsHtml.join("")}</div>` : ""}
   </div>
 
-  ${socialsHtml.length ? `<div class="info-row" style="margin-bottom:28px;">${socialsHtml.join("")}</div>` : ""}
-
-  <hr class="divider" style="margin-bottom:24px;">
-
-  <div>
-    <div class="section-label">Scripts</div>
-    ${creatorScripts.length ? `<div class="script-grid">${scriptCards}</div>` : `<div style="color:var(--text3);font-size:13px;">No scripts yet.</div>`}
+  <div class="section-head">
+    <h2>Scripts</h2>
+    <span class="count-pill">${creatorScripts.length} published</span>
   </div>
+  ${creatorScripts.length
+    ? `<div class="script-grid">${scriptCards}</div>`
+    : `<div class="empty-state" style="padding:40px 20px;"><p>No scripts yet.</p></div>`}
 </div>`;
 
   const meta = {
     title: creator.username,
-    description: creator.bio ? creator.bio.replace(/[#*`_]/g, "").slice(0, 160) : `Check out ${creator.username}'s scripts on RBXScriptz.`,
+    description: creator.bio ? creator.bio.replace(/[#*\`_]/g, "").slice(0, 160) : `Check out ${creator.username}'s scripts on RBXScriptz.`,
     image: creator.pfp || "https://rbxscriptz.pages.dev/icon.png",
     url: `https://rbxscriptz.pages.dev/u/${creator.slug}`,
     type: "profile",
+    active: "creators",
   };
 
   return shell(escapeHtml(creator.username), body, meta);
