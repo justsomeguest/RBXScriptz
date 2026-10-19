@@ -28,7 +28,7 @@ loadstring(game:HttpGet(%URL%))()`,
     type: "Free",
     compatibility: "Universal",
     creator: "justsomeguest",
-    description: `Polaria Remastered is a modernized remake of the original Polaria backdoor scanner.
+    description: `Polaria Remastered is a modernized remake of the original Polaria require script.
 
 **Features:**
 - Modern user interface
