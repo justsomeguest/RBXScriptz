@@ -22,6 +22,23 @@ loadstring(game:HttpGet(%URL%))()`,
     upstreamUrl: "https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Universal/Dexium/Init.lua",
   },
 
+  "polaria-rm": {
+    slug: "polaria-rm",
+    title: "Polaria Remastered",
+    type: "Free",
+    compatibility: "Universal",
+    creator: "justsomeguest",
+    description: `Polaria Remastered is a modernized remake of the original Polaria backdoor scanner.
+
+**Features:**
+- Modern user interface
+- Extensive list of scripts
+- Dedicated executor tab for running code through detected backdoors
+
+Designed to make backdoor scanning and script execution more accessible through a refreshed interface.`,
+    upstreamUrl: "https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Universal/PolariaRM/Init.lua",
+  },
+
   "cmdplus": {
     slug: "cmdplus",
     title: "CmdPlus",
