@@ -5,78 +5,21 @@ export const scripts = {
     type: "Free",
     compatibility: "Universal",
     creator: "justsomeguest",
-    description: `Lucid is a modern interface that replaces your executor's UI while keeping its original functionality. It provides a cleaner design, smoother animations, and a more consistent experience..`,
+    description: `Lucid is a modern interface that replaces your executor's UI while keeping its original functionality. It provides a cleaner design, smoother animations, and a more consistent experience.`,
     upstreamUrl: "https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Universal/Lucid/Init.lua",
     imageUrl: "https://rscripts.net/assets/scripts/6aad291e474b3cc2325c6caa_1789733153549_uiCcQah5Mk_0.webp",
     loader: `getgenv().__Lucid_Version = "Modern" -- "Modern" for V2, "Legacy" for V1, or "Classic" for the retroslop version
 loadstring(game:HttpGet(%URL%))()`,
   },
 
-  "shiftlock": {
-    slug: "shiftlock",
-    title: "Shiftlock",
+  "dexium": {
+    slug: "dexium",
+    title: "Dexium",
     type: "Free",
     compatibility: "Universal",
     creator: "justsomeguest",
-    description: `Shiftlock is a universal script that adds Shiftlock functionality across Roblox experiences.`,
-    imageUrl: "https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Universal/Shiftlock/Lock.png",
-    upstreamUrl: "https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Universal/Shiftlock/Init.lua",
-  },
-
-  "deltakd": {
-    slug: "deltakd",
-    title: "Delta Mobile Keyboard",
-    type: "Free",
-    compatibility: "Universal",
-    creator: "justsomeguest",
-    description: `DeltaKD is the Delta Mobile Keyboard, providing an on-screen keyboard designed for use with Delta on mobile devices.`,
-    imageUrl: "https://i.ytimg.com/vi/_v13MdZQwG4/maxresdefault.jpg",
-    upstreamUrl: "https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Universal/DeltaKD.lua",
-  },
-
-  "sounddock": {
-    slug: "sounddock",
-    title: "SoundDock",
-    type: "Free",
-    compatibility: "Universal",
-    creator: "justsomeguest",
-    description: `Folder: **SoundDock/Songs** (auto-created)
-
-**Features:**
-- Local .mp3 playback
-- Play/Pause, Next, Previous, and Loop controls
-- Adjustable volume and playback speed
-- Draggable UI
-- Settings save between sessions
-
-To use it, put your .mp3 files in **Workspace/SoundDock/Songs** and run the script.`,
-    imageUrl: "https://rscripts.net/assets/scripts/6a21ad5d1060b1a216fc579f_1780591966378_r8BpK77qCF_0.webp",
-    upstreamUrl: "https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Universal/SoundDock.lua",
-  },
-
-  "gelatekhubrm": {
-    slug: "gelatekhubrm",
-    title: "Gelatek Hub Remastered",
-    type: "Free",
-    compatibility: "Game-specific",
-    creator: "justsomeguest",
-    description: `***Gelatek Hub Remastered*** is a remake of the **original Gelatek Hub**.
-
-It is made for games that have **RCD (RejectCharacterDeletions) disabled**. If a game does not have RCD disabled, it will ***not work***.
-
-***Most Roblox games have RCD enabled.*** One game where RCD is disabled is **Just A Baseplate** by **The Local Maze**, and the script works there. This is only being mentioned as an ***example for compatibility***, not as an ad.`,
-    imageUrl: "https://robloxscripts.com/images/scripts/6a34f6a5ac7e623950c41e42/1781855910672-49945407.webp",
-    upstreamUrl: "https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Games/GelatekHubRM/Init.lua",
-  },
-
-  "sanityexe": {
-    slug: "sanityexe",
-    title: "Sanity.exe",
-    type: "Key System",
-    compatibility: "Game-specific",
-    creator: "justsomeguest",
-    description: `Sanity.exe is a game-specific hub script.`,
-    upstreamUrl: "https://vampauth.com/api/projects/6d1d1e05-c568-4e94-8f13-b775171da3a2/scripts/sanity-exe-init",
+    description: `Dexium is a modernized take on Dex++, featuring a refreshed UI while retaining the familiar functionality of the original.`,
+    upstreamUrl: "https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Dexium/Init.lua",
   },
 
   "cmdplus": {
@@ -113,6 +56,73 @@ In Development`,
     TouchGui = true
 }
 loadstring(game:HttpGet(%URL%))()`,
+  },
+
+  "sounddock": {
+    slug: "sounddock",
+    title: "SoundDock",
+    type: "Free",
+    compatibility: "Universal",
+    creator: "justsomeguest",
+    description: `Folder: **SoundDock/Songs** (auto-created)
+
+**Features:**
+- Local .mp3 playback
+- Play/Pause, Next, Previous, and Loop controls
+- Adjustable volume and playback speed
+- Draggable UI
+- Settings save between sessions
+
+To use it, put your .mp3 files in **Workspace/SoundDock/Songs** and run the script.`,
+    imageUrl: "https://rscripts.net/assets/scripts/6a21ad5d1060b1a216fc579f_1780591966378_r8BpK77qCF_0.webp",
+    upstreamUrl: "https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Universal/SoundDock.lua",
+  },
+
+  "sanityexe": {
+    slug: "sanityexe",
+    title: "Sanity.exe",
+    type: "Key System",
+    compatibility: "Game-specific",
+    creator: "justsomeguest",
+    description: `Sanity.exe is a game-specific hub script.`,
+    upstreamUrl: "https://vampauth.com/api/projects/6d1d1e05-c568-4e94-8f13-b775171da3a2/scripts/sanity-exe-init",
+  },
+
+  "gelatekhubrm": {
+    slug: "gelatekhubrm",
+    title: "Gelatek Hub Remastered",
+    type: "Free",
+    compatibility: "Game-specific",
+    creator: "justsomeguest",
+    description: `***Gelatek Hub Remastered*** is a remake of the **original Gelatek Hub**.
+
+It is made for games that have **RCD (RejectCharacterDeletions) disabled**. If a game does not have RCD disabled, it will ***not work***.
+
+***Most Roblox games have RCD enabled.*** One game where RCD is disabled is **Just A Baseplate** by **The Local Maze**, and the script works there. This is only being mentioned as an ***example for compatibility***, not as an ad.`,
+    imageUrl: "https://robloxscripts.com/images/scripts/6a34f6a5ac7e623950c41e42/1781855910672-49945407.webp",
+    upstreamUrl: "https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Games/GelatekHubRM/Init.lua",
+  },
+
+  "shiftlock": {
+    slug: "shiftlock",
+    title: "Shiftlock",
+    type: "Free",
+    compatibility: "Universal",
+    creator: "justsomeguest",
+    description: `Shiftlock is a universal script that adds Shiftlock functionality across Roblox experiences.`,
+    imageUrl: "https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Universal/Shiftlock/Lock.png",
+    upstreamUrl: "https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Universal/Shiftlock/Init.lua",
+  },
+
+  "deltakd": {
+    slug: "deltakd",
+    title: "Delta Mobile Keyboard",
+    type: "Free",
+    compatibility: "Universal",
+    creator: "justsomeguest",
+    description: `DeltaKD is the Delta Mobile Keyboard, providing an on-screen keyboard designed for use with Delta on mobile devices.`,
+    imageUrl: "https://i.ytimg.com/vi/_v13MdZQwG4/maxresdefault.jpg",
+    upstreamUrl: "https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Universal/DeltaKD.lua",
   },
 
   "ryus-uhhh-reanimate": {
