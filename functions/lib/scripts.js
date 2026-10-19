@@ -19,7 +19,7 @@ loadstring(game:HttpGet(%URL%))()`,
     compatibility: "Universal",
     creator: "justsomeguest",
     description: `Dexium is a modernized take on Dex++, featuring a refreshed UI while retaining the familiar functionality of the original.`,
-    upstreamUrl: "https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Dexium/Init.lua",
+    upstreamUrl: "https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Universal/Dexium/Init.lua",
   },
 
   "cmdplus": {
