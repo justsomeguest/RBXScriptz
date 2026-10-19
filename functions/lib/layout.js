@@ -777,7 +777,7 @@ function shell(title, bodyHtml, meta = {}) {
 <main class="site-main">${bodyHtml}</main>
 <footer class="site-footer">
   <div class="footer-inner">
-    <span class="footer-brand">RBX<span class="brand-accent">Scriptz</span></span>
+    <span class="footer-brand">RB<span class="brand-accent">X</span>Scriptz</span>
     <span class="footer-sep"></span>
     <a href="/scripts">Scripts</a>
     <a href="/creators">Creators</a>
