@@ -151,6 +151,7 @@ It is made for games that have **RCD (RejectCharacterDeletions) disabled**. If a
     compatibility: "Universal",
     creator: "mxsynry",
     description: `A modded version of Uhhh Reanimate.`,
+    imageUrl: "/assets/ryus-uhhh-reanimate.webp",
     upstreamUrl: "https://raw.githubusercontent.com/mxsynry/Uhhhhhh/main/source/reanim.lua",
   },
 
