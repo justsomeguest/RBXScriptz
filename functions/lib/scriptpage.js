@@ -37,23 +37,19 @@ function renderScriptPage(scriptData, requestUrl) {
     Scripts
   </a>
 
-  <div class="script-head">
-    <h1>${escapeHtml(scriptData.title)}</h1>
-    <div class="info-row" style="margin-top:10px;">
-      <span class="tag ${typeClass}">${escapeHtml(scriptData.type)}</span>
-      <span class="tag">${escapeHtml(scriptData.compatibility)}</span>
-    </div>
+  <section class="script-hero">
+    <span class="hero-badge ${typeClass}">✦ ${escapeHtml(scriptData.type)} · ${escapeHtml(scriptData.compatibility)}</span>
+    <h1 class="grad">${escapeHtml(scriptData.title)}</h1>
     <div class="script-head-author">${creatorHtml}</div>
-  </div>
+    ${imageHtml}
+  </section>
 
-  ${imageHtml}
-
-  <section class="panel">
+  <section class="content-card">
     <div class="section-label">Description</div>
     <div class="prose">${descHtml}</div>
   </section>
 
-  <section class="panel">
+  <section class="content-card">
     <div class="section-label">Loader</div>
     <div class="code-block">
       <div class="code-block-header">
@@ -70,7 +66,7 @@ function renderScriptPage(scriptData, requestUrl) {
     </div>
   </section>
 
-  <section class="panel" style="margin-bottom:0;">
+  <section class="content-card" style="margin-bottom:0;">
     <div class="section-label">Source</div>
     <div class="protected-notice">
       <div class="protected-notice-icon">
@@ -85,7 +81,33 @@ function renderScriptPage(scriptData, requestUrl) {
 </div>
 
 <style>
-  .script-head { margin-bottom: 22px; }
+  .script-hero {
+    position: relative;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(180deg, var(--bg2), #101014);
+    padding: 22px;
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+
+  .script-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 150px;
+    background: radial-gradient(500px 150px at 50% -60px, rgba(4,115,252,0.22), transparent 75%);
+    pointer-events: none;
+  }
+
+  .script-hero > * { position: relative; }
+
+  .script-hero h1 { font-size: clamp(24px, 4.5vw, 32px); margin-bottom: 4px; }
+
+  .script-hero .hero-badge.free  { color: var(--green);  background: rgba(74,222,128,0.07);  border-color: rgba(74,222,128,0.22); }
+  .script-hero .hero-badge.paid  { color: var(--orange); background: rgba(251,146,60,0.07);  border-color: rgba(251,146,60,0.22); }
+  .script-hero .hero-badge.key   { color: var(--violet); background: rgba(167,139,250,0.08); border-color: rgba(167,139,250,0.25); }
+
   .script-head-author { margin-top: 14px; }
   .creator-link {
     display: inline-flex;
@@ -94,19 +116,45 @@ function renderScriptPage(scriptData, requestUrl) {
     padding: 4px 12px 4px 5px;
     border: 1px solid var(--border);
     border-radius: 100px;
-    background: var(--bg2);
+    background: var(--bg3);
     transition: border-color 0.12s, background 0.12s;
   }
   .creator-link:hover { border-color: var(--accent-border); background: var(--accent-dim); }
+
   .script-hero-img {
-    margin-bottom: 22px;
-    border-radius: var(--radius-lg);
+    margin-top: 20px;
+    border-radius: var(--radius);
     overflow: hidden;
-    border: 1px solid var(--border);
-    background: var(--bg2);
+    border: 1px solid var(--border2);
+    background: var(--bg4);
   }
   .script-hero-img img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
-  .panel { margin-bottom: 22px; }
+
+  .content-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--bg2);
+    padding: 18px;
+    margin-bottom: 14px;
+  }
+
+  .code-block-header .copy-btn {
+    color: #fff;
+    background: linear-gradient(180deg, var(--accent-bright), var(--accent));
+    border-color: transparent;
+    box-shadow: 0 6px 16px -8px rgba(4,115,252,0.8);
+  }
+  .code-block-header .copy-btn:hover {
+    color: #fff;
+    background: linear-gradient(180deg, #4d9aff, var(--accent-bright));
+    border-color: transparent;
+  }
+  .code-block-header .copy-btn.ok {
+    color: var(--green);
+    background: rgba(74,222,128,0.1);
+    border-color: transparent;
+    box-shadow: none;
+  }
 </style>
 
 <script>
