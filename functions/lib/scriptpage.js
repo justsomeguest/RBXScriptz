@@ -128,7 +128,9 @@ function renderScriptPage(scriptData, requestUrl) {
   const meta = {
     title: scriptData.title,
     description: scriptData.description.replace(/[#*\`_]/g, "").slice(0, 160),
-    image: scriptData.imageUrl || "https://rbxscriptz.pages.dev/icon.png",
+    image: scriptData.imageUrl
+      ? (scriptData.imageUrl.startsWith("/") ? `https://rbxscriptz.pages.dev${scriptData.imageUrl}` : scriptData.imageUrl)
+      : "https://rbxscriptz.pages.dev/icon.png",
     url: requestUrl.split("?")[0],
     type: "article",
     active: "scripts",

@@ -7,7 +7,7 @@ export const scripts = {
     creator: "justsomeguest",
     description: `Lucid is a modern interface that replaces your executor's UI while keeping its original functionality. It provides a cleaner design, smoother animations, and a more consistent experience.`,
     upstreamUrl: "https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Universal/Lucid/Init.lua",
-    imageUrl: "https://rscripts.net/assets/scripts/6aad291e474b3cc2325c6caa_1789733153549_uiCcQah5Mk_0.webp",
+    imageUrl: "/assets/lucid.webp",
     loader: `getgenv().__Lucid_Version = "Modern" -- "Modern" for V2, "Legacy" for V1, or "Classic" for the retroslop version
 loadstring(game:HttpGet(%URL%))()`,
   },
@@ -20,7 +20,7 @@ loadstring(game:HttpGet(%URL%))()`,
     creator: "justsomeguest",
     description: `Dexium is a modernized take on Dex++, featuring a refreshed UI while retaining the familiar functionality of the original.`,
     upstreamUrl: "https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Universal/Dexium/Init.lua",
-    imageUrl: "https://rscripts.net/assets/scripts/6ad5cd2e41cbc532f65025d1_1792396592205_h2toBJHCET_0.webp"
+    imageUrl: "/assets/dexium.webp",
   },
 
   "polaria-rm": {
@@ -38,7 +38,7 @@ loadstring(game:HttpGet(%URL%))()`,
 
 Designed to make backdoor scanning and script execution more accessible through a refreshed interface.`,
     upstreamUrl: "https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Universal/PolariaRM/Init.lua",
-    imageUrl: "https://rscripts.net/assets/scripts/6ad65ccc41cbc532f6512d26_1792433359473_RThMd2yZIs_0.webp"
+    imageUrl: "/assets/polariarm.webp",
   },
 
   "cmdplus": {
@@ -93,7 +93,7 @@ loadstring(game:HttpGet(%URL%))()`,
 - Settings save between sessions
 
 To use it, put your .mp3 files in **Workspace/SoundDock/Songs** and run the script.`,
-    imageUrl: "https://rscripts.net/assets/scripts/6a21ad5d1060b1a216fc579f_1780591966378_r8BpK77qCF_0.webp",
+    imageUrl: "/assets/sounddock.webp",
     upstreamUrl: "https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Universal/SoundDock.lua",
   },
 
@@ -107,8 +107,8 @@ To use it, put your .mp3 files in **Workspace/SoundDock/Songs** and run the scri
     upstreamUrl: "https://vampauth.com/api/projects/6d1d1e05-c568-4e94-8f13-b775171da3a2/scripts/sanity-exe-init",
   },
 
-  "gelatekhubrm": {
-    slug: "gelatekhubrm",
+  "gelatekhub-rm": {
+    slug: "gelatekhub-rm",
     title: "Gelatek Hub Remastered",
     type: "Free",
     compatibility: "Game-specific",
@@ -118,7 +118,7 @@ To use it, put your .mp3 files in **Workspace/SoundDock/Songs** and run the scri
 It is made for games that have **RCD (RejectCharacterDeletions) disabled**. If a game does not have RCD disabled, it will ***not work***.
 
 ***Most Roblox games have RCD enabled.*** One game where RCD is disabled is **Just A Baseplate** by **The Local Maze**, and the script works there. This is only being mentioned as an ***example for compatibility***, not as an ad.`,
-    imageUrl: "https://robloxscripts.com/images/scripts/6a34f6a5ac7e623950c41e42/1781855910672-49945407.webp",
+    imageUrl: "/assets/gelatekhub-rm.webp",
     upstreamUrl: "https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Games/GelatekHubRM/Init.lua",
   },
 
@@ -129,7 +129,7 @@ It is made for games that have **RCD (RejectCharacterDeletions) disabled**. If a
     compatibility: "Universal",
     creator: "justsomeguest",
     description: `Shiftlock is a universal script that adds Shiftlock functionality across Roblox experiences.`,
-    imageUrl: "https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Universal/Shiftlock/Lock.png",
+    imageUrl: "/assets/shiftlock.webp",
     upstreamUrl: "https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Universal/Shiftlock/Init.lua",
   },
 
@@ -140,7 +140,7 @@ It is made for games that have **RCD (RejectCharacterDeletions) disabled**. If a
     compatibility: "Universal",
     creator: "justsomeguest",
     description: `DeltaKD is the Delta Mobile Keyboard, providing an on-screen keyboard designed for use with Delta on mobile devices.`,
-    imageUrl: "https://i.ytimg.com/vi/_v13MdZQwG4/maxresdefault.jpg",
+    imageUrl: "/assets/deltakd.webp",
     upstreamUrl: "https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Universal/DeltaKD.lua",
   },
 
