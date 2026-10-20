@@ -171,6 +171,7 @@ It is made for games that have **RCD (RejectCharacterDeletions) disabled**. If a
     compatibility: "Universal",
     creator: "mxsynry",
     description: `A reborn version of Infinite Yield.`,
+    imageUrl: "/assets/iyreborn.webp",
     upstreamUrl: "https://raw.githubusercontent.com/mxsynry/infiniteyield-reborn/master/source",
   },
 };
