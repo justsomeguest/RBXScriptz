@@ -1,8 +1,3 @@
-function xorEncrypt(str, key) {
-  const keyBytes = key.split("").map((c) => c.charCodeAt(0));
-  return str.split("").map((c, i) => c.charCodeAt(0) ^ keyBytes[i % keyBytes.length]);
-}
-
 let _usedNames = new Set();
 
 function randomVar() {
@@ -130,35 +125,80 @@ ${packed.join("\n")}
 end`;
 }
 
-function buildDecodeFunction(fnName, T, keyVar, encVar, outVar, loopI, loopK) {
+function buildDecodeFunction(fnName, T, key1Var, key2Var, encVar, outVar, iVar, k1iVar, k2iVar) {
   const a = randomInt(2, 9);
   const b = randomInt(2, 9);
   const guardExpr = `(${a}*${a}+${b}*${b})>${obfuscateNumber(0)}`;
   const d1 = randomVar(); const d2 = randomVar(); const d3 = randomVar(); const d4 = randomVar();
-  return `local function ${fnName}()
-  ${T}.${d1}=${obfuscateNumber(randomInt(1, 999))};${T}.${d2}=${obfuscateStringLiteral(randomString(randomInt(6, 14)))}
-  ${T}.${d3}=${obfuscateNumber(randomInt(1, 999))};${T}.${d4}=${obfuscateStringLiteral(randomString(randomInt(4, 10)))}
+  const prefix =
+`${T}.${d1}=${obfuscateNumber(randomInt(1, 999))};${T}.${d2}=${obfuscateStringLiteral(randomString(randomInt(6, 14)))}
+${T}.${d3}=${obfuscateNumber(randomInt(1, 999))};${T}.${d4}=${obfuscateStringLiteral(randomString(randomInt(4, 10)))}`;
+
+  const core =
+`${k1iVar}=(${iVar}-1)%#${T}.${key1Var}+1;${k2iVar}=(${iVar}-1)%#${T}.${key2Var}+1;${T}.${outVar}=${T}.${outVar}..string.char(bit32.bxor(bit32.bxor(${T}.${encVar}[${iVar}],${T}.${key1Var}[${k1iVar}]),${T}.${key2Var}[${k2iVar}]))`;
+
+  const j1 = deadSingle(randomVar(), T);
+  const j2 = deadSingle(randomVar(), T);
+
+  if (randomInt(0, 1) === 0) {
+    return `local function ${fnName}()
+  ${prefix}
   if ${guardExpr} then
-    local ${loopK}
-    for ${loopI}=1,#${T}.${encVar} do
-      ${loopK}=(${loopI}-1)%#${T}.${keyVar}+1
-      ${T}.${outVar}=${T}.${outVar}..string.char(bit32.bxor(${T}.${encVar}[${loopI}],${T}.${keyVar}[${loopK}]))
+    local ${k1iVar},${k2iVar}
+    for ${iVar}=1,#${T}.${encVar} do
+      ${j1}
+      ${core}
+      ${j2}
     end
+  end
+end`;
+  }
+
+  return `local function ${fnName}()
+  ${prefix}
+  if ${guardExpr} then
+    local ${iVar},${k1iVar},${k2iVar}
+    ${iVar}=1
+    repeat
+      ${j1}
+      ${core}
+      ${j2}
+      ${iVar}=${iVar}+1
+    until ${iVar}>#${T}.${encVar}
   end
 end`;
 }
 
-function quadSplitTable(arr) {
-  const q1 = Math.floor(arr.length / 4);
-  const q2 = Math.floor(arr.length / 2);
-  const q3 = Math.floor(3 * arr.length / 4);
-  return {
-    va: randomVar(), vb: randomVar(), vc: randomVar(), vd: randomVar(),
-    a: arr.slice(0, q1),
-    b: arr.slice(q1, q2),
-    c: arr.slice(q2, q3),
-    d: arr.slice(q3),
-  };
+function splitTable(arr, parts) {
+  const vars = Array.from({ length: parts }, () => randomVar());
+  const chunks = [];
+  for (let i = 0; i < parts; i++) {
+    const start = Math.floor((i * arr.length) / parts);
+    const end = Math.floor(((i + 1) * arr.length) / parts);
+    chunks.push(arr.slice(start, end));
+  }
+  return { vars, chunks };
+}
+
+function minifyLua(code) {
+  const lines = code
+    .split("\n")
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0);
+  if (lines.length === 0) return "";
+
+  // Lua 5.1 allows ";" only after a real statement — never as an empty
+  // statement right after a block opener (do/then/else/repeat/function header).
+  const BLOCK_END = /(?:\bdo|\bthen|\belse|\brepeat)$/;
+  const FN_HEADER = /^(?:local\s+)?function\b/;
+
+  let out = lines[0];
+  for (let i = 1; i < lines.length; i++) {
+    const prev = lines[i - 1];
+    const afterOpener = BLOCK_END.test(prev) || (FN_HEADER.test(prev) && !/\bend$/.test(prev));
+    out += (afterOpener ? " " : ";") + lines[i];
+  }
+  return out;
 }
 
 function buildStub(upstreamUrl) {
@@ -166,9 +206,14 @@ function buildStub(upstreamUrl) {
 
   const T = randomVar(); 
 
-  const key = randomKey(64);
-  const encrypted = xorEncrypt(upstreamUrl, key);
-  const keyBytes = key.split("").map((c) => c.charCodeAt(0));
+  // Two-layer XOR: byte = (char ^ key1) ^ key2
+  const key1 = randomKey(64);
+  const key2 = randomKey(randomInt(40, 56));
+  const k1b = key1.split("").map((c) => c.charCodeAt(0));
+  const k2b = key2.split("").map((c) => c.charCodeAt(0));
+  const encrypted = upstreamUrl.split("").map((c, i) =>
+    (c.charCodeAt(0) ^ k1b[i % k1b.length]) ^ k2b[i % k2b.length]
+  );
 
   const junkCount = randomInt(200, 300);
   const junkVars = Array.from({ length: junkCount }, () => randomVar());
@@ -176,20 +221,23 @@ function buildStub(upstreamUrl) {
   const fnCount = randomInt(60, 90);
   const fnNames = Array.from({ length: fnCount }, () => randomVar());
 
-  const keySplit = quadSplitTable(keyBytes);
-  const encSplit = quadSplitTable(encrypted);
+  const key1Split = splitTable(k1b, Math.min(randomInt(4, 6), k1b.length));
+  const key2Split = splitTable(k2b, Math.min(randomInt(4, 6), k2b.length));
+  const encSplit  = splitTable(encrypted, Math.min(randomInt(4, 7), encrypted.length));
 
-  const realKeyVar  = randomVar();
-  const realEncVar  = randomVar();
-  const realOutVar  = randomVar();
-  const loopI       = randomVar();
-  const loopK       = randomVar();
+  const realKeyVar   = randomVar();
+  const realKey2Var  = randomVar();
+  const realEncVar   = randomVar();
+  const realOutVar   = randomVar();
+  const loopI        = randomVar();
+  const loopK1       = randomVar();
+  const loopK2       = randomVar();
   const decodeFnName = randomVar();
-  const gameRefVar  = randomVar();
-  const httpRefVar  = randomVar();
-  const lsWrapVar   = randomVar();
-  const lsRefVar    = randomVar();
-  const callVar     = randomVar();
+  const gameRefVar   = randomVar();
+  const httpRefVar   = randomVar();
+  const lsWrapVar    = randomVar();
+  const lsRefVar     = randomVar();
+  const callVar      = randomVar();
 
   const httpGetKey = obfuscateStringLiteral("HttpGet");
 
@@ -234,9 +282,17 @@ function buildStub(upstreamUrl) {
     return lines.join("\n");
   };
 
-  const decodeFn = buildDecodeFunction(decodeFnName, T, realKeyVar, realEncVar, realOutVar, loopI, loopK);
+  const decodeFn = buildDecodeFunction(decodeFnName, T, realKeyVar, realKey2Var, realEncVar, realOutVar, loopI, loopK1, loopK2);
 
-  return `local ${T}={}
+  const assembleKey = (split, targetVar) => {
+    const decls = split.vars.map((v, i) => `${T}.${v}={${split.chunks[i].join(",")}}`).join(";");
+    const appends = split.vars.slice(1).map((v) =>
+      `for _,v in ipairs(${T}.${v}) do ${T}.${targetVar}[#${T}.${targetVar}+1]=v end`
+    ).join("\n");
+    return `${decls}\n${T}.${targetVar}=${T}.${split.vars[0]}\n${appends}`;
+  };
+
+  return minifyLua(`local ${T}={}
 
 ${deadVarLines.join("\n")}
 
@@ -246,19 +302,15 @@ ${makeCallBlock(randomInt(40, 60))}
 
 ${makeDeadBlock(30, 50)}
 
-${T}.${keySplit.va}={${keySplit.a.join(",")}};${T}.${keySplit.vb}={${keySplit.b.join(",")}};${T}.${keySplit.vc}={${keySplit.c.join(",")}};${T}.${keySplit.vd}={${keySplit.d.join(",")}}
-${T}.${realKeyVar}=${T}.${keySplit.va}
-for _,v in ipairs(${T}.${keySplit.vb}) do ${T}.${realKeyVar}[#${T}.${realKeyVar}+1]=v end
-for _,v in ipairs(${T}.${keySplit.vc}) do ${T}.${realKeyVar}[#${T}.${realKeyVar}+1]=v end
-for _,v in ipairs(${T}.${keySplit.vd}) do ${T}.${realKeyVar}[#${T}.${realKeyVar}+1]=v end
+${assembleKey(key1Split, realKeyVar)}
 
 ${makeDeadBlock(25, 40)}
 
-${T}.${encSplit.va}={${encSplit.a.join(",")}};${T}.${encSplit.vb}={${encSplit.b.join(",")}};${T}.${encSplit.vc}={${encSplit.c.join(",")}};${T}.${encSplit.vd}={${encSplit.d.join(",")}}
-${T}.${realEncVar}=${T}.${encSplit.va}
-for _,v in ipairs(${T}.${encSplit.vb}) do ${T}.${realEncVar}[#${T}.${realEncVar}+1]=v end
-for _,v in ipairs(${T}.${encSplit.vc}) do ${T}.${realEncVar}[#${T}.${realEncVar}+1]=v end
-for _,v in ipairs(${T}.${encSplit.vd}) do ${T}.${realEncVar}[#${T}.${realEncVar}+1]=v end
+${assembleKey(key2Split, realKey2Var)}
+
+${makeDeadBlock(25, 40)}
+
+${assembleKey(encSplit, realEncVar)}
 
 ${T}.${realOutVar}=""
 
@@ -278,7 +330,7 @@ ${makeCallBlock(randomInt(30, 50))}
 
 ${makeDeadBlock(25, 40)}
 
-${T}.${gameRefVar}=game;${T}.${httpRefVar}=${T}.${gameRefVar}[${httpGetKey}];${T}.${lsWrapVar}={loadstring};${T}.${lsRefVar}=${T}.${lsWrapVar}[1];${T}.${callVar}=${T}.${lsRefVar}(${T}.${httpRefVar}(${T}.${gameRefVar},${T}.${realOutVar}));${T}.${callVar}()`;
+${T}.${gameRefVar}=game;${T}.${httpRefVar}=${T}.${gameRefVar}[${httpGetKey}];${T}.${lsWrapVar}={loadstring};${T}.${lsRefVar}=${T}.${lsWrapVar}[1];${T}.${callVar}=${T}.${lsRefVar}(${T}.${httpRefVar}(${T}.${gameRefVar},${T}.${realOutVar}));${T}.${callVar}()`);
 }
 
 export { buildStub };
