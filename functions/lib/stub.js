@@ -285,12 +285,41 @@ function buildStub(upstreamUrl) {
   const decodeFn = buildDecodeFunction(decodeFnName, T, realKeyVar, realKey2Var, realEncVar, realOutVar, loopI, loopK1, loopK2);
 
   const assembleKey = (split, targetVar) => {
-    const decls = split.vars.map((v, i) => `${T}.${v}={${split.chunks[i].join(",")}}`).join(";");
+    const decls = split.vars.map((v, i) => `${T}.${v}={${split.chunks[i].map((b) => obfuscateNumber(b)).join(",")}}`).join(";");
     const appends = split.vars.slice(1).map((v) =>
       `for _,v in ipairs(${T}.${v}) do ${T}.${targetVar}[#${T}.${targetVar}+1]=v end`
     ).join("\n");
     return `${decls}\n${T}.${targetVar}=${T}.${split.vars[0]}\n${appends}`;
   };
+
+  // Decoy decoders: same shape/format as the real one, junk data, never
+  // feeds loadstring. The real decoder's name is shuffled among theirs.
+  const randBytes = (min, max) =>
+    Array.from({ length: randomInt(min, max) }, () => randomInt(0, 255));
+  const decoyBlocks = [];
+  const decoyNames = [];
+  const decoyData = [];
+  for (let d = 0, n = randomInt(2, 4); d < n; d++) {
+    const dName = randomVar();
+    const dk1 = randomVar();
+    const dk2 = randomVar();
+    const denc = randomVar();
+    const dout = randomVar();
+    decoyNames.push(dName);
+    decoyBlocks.push(buildDecodeFunction(dName, T, dk1, dk2, denc, dout, randomVar(), randomVar(), randomVar()));
+    decoyData.push(
+      `${assembleKey(splitTable(randBytes(40, 90), randomInt(4, 6)), dk1)}\n` +
+      `${assembleKey(splitTable(randBytes(40, 90), randomInt(4, 6)), dk2)}\n` +
+      `${assembleKey(splitTable(randBytes(40, 90), randomInt(4, 7)), denc)}\n` +
+      `${T}.${dout}=""`
+    );
+  }
+  const callSeq = [decodeFnName, ...decoyNames];
+  for (let i = callSeq.length - 1; i > 0; i--) {
+    const j = randomInt(0, i);
+    const tmp = callSeq[i]; callSeq[i] = callSeq[j]; callSeq[j] = tmp;
+  }
+  const decodeCallSeq = callSeq.map((n) => `${n}()`).join("\n");
 
   return minifyLua(`local ${T}={}
 
@@ -320,17 +349,27 @@ ${makeCallBlock(randomInt(30, 50))}
 
 ${decodeFn}
 
-${makeCallBlock(randomInt(30, 50))}
+${decoyBlocks.join("\n\n")}
 
 ${makeDeadBlock(30, 50)}
 
-${decodeFnName}()
+${decoyData.join("\n\n")}
+
+${decodeCallSeq}
 
 ${makeCallBlock(randomInt(30, 50))}
 
 ${makeDeadBlock(25, 40)}
 
-${T}.${gameRefVar}=game;${T}.${httpRefVar}=${T}.${gameRefVar}[${httpGetKey}];${T}.${lsWrapVar}={loadstring};${T}.${lsRefVar}=${T}.${lsWrapVar}[1];${T}.${callVar}=${T}.${lsRefVar}(${T}.${httpRefVar}(${T}.${gameRefVar},${T}.${realOutVar}));${T}.${callVar}()`);
+${T}.${gameRefVar}=game
+${makeDeadBlock(8, 16)}
+${T}.${httpRefVar}=${T}.${gameRefVar}[${httpGetKey}]
+${makeDeadBlock(8, 16)}
+${T}.${lsWrapVar}={loadstring}
+${T}.${lsRefVar}=${T}.${lsWrapVar}[1]
+${makeDeadBlock(8, 16)}
+${T}.${callVar}=${T}.${lsRefVar}(${T}.${httpRefVar}(${T}.${gameRefVar},${T}.${realOutVar}))
+${T}.${callVar}()`);
 }
 
 export { buildStub };
