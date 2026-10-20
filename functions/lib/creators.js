@@ -19,7 +19,7 @@ export const creators = {
     socials: {
       youtube: null,
       discordServer: null,
-      discordProfile: null,
+      discordProfile: "https://discord.com/users/1205145394376474627",
     },
   },
 };
