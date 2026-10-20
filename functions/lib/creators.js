@@ -7,7 +7,7 @@ export const creators = {
     socials: {
       youtube: null,
       discordServer: "https://discord.gg/KS8dBeQm9q",
-      discordProfile: null,
+      discordProfile: "https://discord.com/users/1490368083456557219",
     },
   },
 
