@@ -20,6 +20,7 @@ loadstring(game:HttpGet(%URL%))()`,
     creator: "justsomeguest",
     description: `Dexium is a modernized take on Dex++, featuring a refreshed UI while retaining the familiar functionality of the original.`,
     upstreamUrl: "https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Universal/Dexium/Init.lua",
+    imageUrl: "https://rscripts.net/assets/scripts/6ad5cd2e41cbc532f65025d1_1792396592205_h2toBJHCET_0.webp"
   },
 
   "polaria-rm": {
@@ -37,6 +38,7 @@ loadstring(game:HttpGet(%URL%))()`,
 
 Designed to make backdoor scanning and script execution more accessible through a refreshed interface.`,
     upstreamUrl: "https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Universal/PolariaRM/Init.lua",
+    imageUrl: "https://rscripts.net/assets/scripts/6ad65ccc41cbc532f6512d26_1792433359473_RThMd2yZIs_0.webp"
   },
 
   "cmdplus": {
