@@ -105,7 +105,7 @@ function renderScriptPage(scriptData, requestUrl) {
     border: 1px solid var(--border);
     background: var(--bg2);
   }
-  .script-hero-img img { width: 100%; max-height: 320px; object-fit: cover; display: block; }
+  .script-hero-img img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
   .panel { margin-bottom: 22px; }
 </style>
 
