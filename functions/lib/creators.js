@@ -6,7 +6,7 @@ export const creators = {
     bio: "Hey, I'm JustSomeGuest :P\nI make Roblox scripts, mess around with UI, and build random stuff whenever I get an idea.\nI'm also the guy behind RBXScriptz.",
     socials: {
       youtube: null,
-      discordServer: "https://discord.gg/KS8dBeQm9q",
+      discordServer: "https://discord.gg/N4gBqFdn5R",
       discordProfile: "https://discord.com/users/1490368083456557219",
     },
   },
