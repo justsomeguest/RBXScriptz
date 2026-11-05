@@ -41,16 +41,6 @@ Designed to make backdoor scanning and script execution more accessible through 
     imageUrl: "/assets/polariarm.webp",
   },
 
-  "cmdplus": {
-    slug: "cmdplus",
-    title: "CmdPlus",
-    type: "Free",
-    compatibility: "Universal",
-    creator: "justsomeguest",
-    description: `CmdPlus is a universal command script providing additional commands and functionality.`,
-    upstreamUrl: "https://raw.githubusercontent.com/JustSomeGuest/CmdPlus/Main/Source/Init.lua",
-  },
-
   "coreui": {
     slug: "coreui",
     title: "CoreUI",
