@@ -13,5 +13,5 @@ export async function onRequestGet(context) {
     });
   }
 
-  return serveScript(context.request, scriptData);
+  return serveScript(context, scriptData);
 }

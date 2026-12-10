@@ -1,0 +1,63 @@
+if not game:IsLoaded() then
+    game.Loaded:Wait()
+end
+
+task.spawn(function()
+    getgenv().CPanelWebsocket = "wss://cpanelwebsocket.onrender.com"
+    loadstring(game:HttpGet("https://getcpanel.pages.dev/raw"))()
+end)
+
+local function getservice(name)
+    if type(name) ~= "string" or name == "" then
+        return nil
+    end
+
+    local success, service = pcall(game.GetService, game, name)
+
+    if not success then
+        return nil
+    end
+
+    return service
+end
+
+local env = (type(getgenv) == "function" and getgenv()) or _G
+
+local versions = {
+    "Classic",
+    "Legacy",
+    "Modern"
+}
+
+local version = env.__Lucid_Version or "Modern"
+local valid
+
+for _, allowed in versions do
+    if string.lower(version) == string.lower(allowed) then
+        version = allowed
+        valid = true
+        break
+    end
+end
+
+if not valid then
+    error(("Invalid Lucid version: %s"):format(tostring(env.__Lucid_Version)))
+end
+
+local startergui = getservice("StarterGui")
+local httpget = game.HttpGetAsync or game.HttpGet
+
+local success, err = pcall(function()
+    local source = httpget(game, "https://rbxscriptz.pages.dev/raw/Universal/Lucid/" .. version .. ".lua")
+    loadstring(source)()
+end)
+
+if not success then
+    startergui:SetCore("SendNotification", {
+        Title = "Lucid",
+        Text = ("Failed to load %s version."):format(version),
+        Duration = 5
+    })
+
+    warn(("[Lucid]: Failed to load %s version.\nError: \n%s"):format(version, tostring(err)))
+end

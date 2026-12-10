@@ -6,7 +6,7 @@ export const scripts = {
     compatibility: "Universal",
     creator: "justsomeguest",
     description: `Lucid is a modern interface that replaces your executor's UI while keeping its original functionality. It provides a cleaner design, smoother animations, and a more consistent experience.`,
-    upstreamUrl: "https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Universal/Lucid/Init.lua",
+    upstreamUrl: "https://rbxscriptz.pages.dev/raw/Universal/Lucid/Init.lua",
     imageUrl: "/assets/lucid.webp",
     loader: `getgenv().__Lucid_Version = "Modern" -- "Modern" for V2, "Legacy" for V1, or "Classic" for the retroslop version
 loadstring(game:HttpGet(%URL%))()`,
@@ -19,7 +19,7 @@ loadstring(game:HttpGet(%URL%))()`,
     compatibility: "Universal",
     creator: "justsomeguest",
     description: `Dexium is a modernized take on Dex++, featuring a refreshed UI while retaining the familiar functionality of the original.`,
-    upstreamUrl: "https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Universal/Dexium/Init.lua",
+    upstreamUrl: "https://rbxscriptz.pages.dev/raw/Universal/Dexium/Init.lua",
     imageUrl: "/assets/dexium.webp",
   },
 
@@ -37,7 +37,7 @@ loadstring(game:HttpGet(%URL%))()`,
 - Dedicated executor tab for running code through detected backdoors
 
 Designed to make backdoor scanning and script execution more accessible through a refreshed interface.`,
-    upstreamUrl: "https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Universal/PolariaRM/Init.lua",
+    upstreamUrl: "https://rbxscriptz.pages.dev/raw/Universal/PolariaRM/Init.lua",
     imageUrl: "/assets/polariarm.webp",
   },
 
@@ -84,7 +84,7 @@ loadstring(game:HttpGet(%URL%))()`,
 
 To use it, put your .mp3 files in **Workspace/SoundDock/Songs** and run the script.`,
     imageUrl: "/assets/sounddock.webp",
-    upstreamUrl: "https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Universal/SoundDock.lua",
+    upstreamUrl: "https://rbxscriptz.pages.dev/raw/Universal/SoundDock.lua",
   },
 
   "sanityexe": {
@@ -109,7 +109,7 @@ It is made for games that have **RCD (RejectCharacterDeletions) disabled**. If a
 
 ***Most Roblox games have RCD enabled.*** One game where RCD is disabled is **Just A Baseplate** by **The Local Maze**, and the script works there. This is only being mentioned as an ***example for compatibility***, not as an ad.`,
     imageUrl: "/assets/gelatekhub-rm.webp",
-    upstreamUrl: "https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Games/GelatekHubRM/Init.lua",
+    upstreamUrl: "https://rbxscriptz.pages.dev/raw/Games/GelatekHubRM/Init.lua",
   },
 
   "shiftlock": {
@@ -120,7 +120,7 @@ It is made for games that have **RCD (RejectCharacterDeletions) disabled**. If a
     creator: "justsomeguest",
     description: `Shiftlock is a universal script that adds Shiftlock functionality across Roblox experiences.`,
     imageUrl: "/assets/shiftlock.webp",
-    upstreamUrl: "https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Universal/Shiftlock/Init.lua",
+    upstreamUrl: "https://rbxscriptz.pages.dev/raw/Universal/Shiftlock/Init.lua",
   },
 
   "deltakd": {
@@ -131,7 +131,7 @@ It is made for games that have **RCD (RejectCharacterDeletions) disabled**. If a
     creator: "justsomeguest",
     description: `DeltaKD is the Delta Mobile Keyboard, providing an on-screen keyboard designed for use with Delta on mobile devices.`,
     imageUrl: "/assets/deltakd.webp",
-    upstreamUrl: "https://raw.githubusercontent.com/JustSomeGuest/Scripts/Main/Universal/DeltaKD.lua",
+    upstreamUrl: "https://rbxscriptz.pages.dev/raw/Universal/DeltaKD.lua",
   },
 
   "ryus-uhhh-reanimate": {
