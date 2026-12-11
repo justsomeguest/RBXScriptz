@@ -41,32 +41,6 @@ Designed to make backdoor scanning and script execution more accessible through 
     imageUrl: "/assets/polariarm.webp",
   },
 
-  "coreui": {
-    slug: "coreui",
-    title: "CoreUI",
-    type: "Free",
-    compatibility: "Universal",
-    creator: "justsomeguest",
-    description: `CoreUI is a small project that redesigns different parts of Roblox's CoreGui to make them look and feel cleaner.
-
-**Currently Redesigned:**
-- **Backpack**
-- **Chat**
-- **Leaderboard**
-- **TouchGui** (Classic thumbstick)
-
-**Status:**
-In Development`,
-    upstreamUrl: "https://raw.githubusercontent.com/JustSomeGuest/CoreUI/Main/Source/Init.lua",
-    loader: `getgenv().__CoreUI = {
-    Backpack = true,
-    Chat = true,
-    Leaderboard = true,
-    TouchGui = true
-}
-loadstring(game:HttpGet(%URL%))()`,
-  },
-
   "sounddock": {
     slug: "sounddock",
     title: "SoundDock",
